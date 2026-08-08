@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Commission Voting Portal</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+    <h2>Political Alliances in Maharashtra</h2>
+    <div class="container">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Party</th>
+                        <th>Flag</th>
+                        <th>Symbol</th>
+                        <th>Leader</th>
+                        <th>Select</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Bharatiya Janata Party</td>
+                        <td><img src="party_flags images/bharatiya janata party logo3.png" alt="BJP Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/Lotus_flower_symbol.svg" alt="BJP Symbol" class="party_symbol"></td>
+                        <td>Devendra Fadnavis</td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Indian National Congress</td>
+                        <td><img src="party_flags images/inc_logo.png" alt="INC Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/Hand_INC.svg" alt="INC Symbol" class="party_symbol"></td>
+                        <td>Nana Patole</td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Nationalist Congress Party (NCP)</td>
+                        <td><img src="party_flags images/NCP.jpg" alt="NCP Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/Clock_symbol_of_NCP.png" alt="NCP Symbol" class="party_symbol"></td>
+                        <td>Ajit Pawar</td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Communist Party of India</td>
+                        <td><img src="party_flags images/Communist-Party-of-India-CPI.jpg" alt="CPI Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/CPI_symbol.svg" alt="CPI Symbol" class="party_symbol"></td>
+                        <td>Ajit Pawar</td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Communist Party of India (Marxist)</td>
+                        <td><img src="party_flags images/Cpim Logo Png Image.jpg" alt="CPI(M) Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/CPI(M)_election_symbol.svg" alt="CPI(M) Symbol"  class="party_symbol"></td>
+                        <td></td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Shiv Sena</td>
+                        <td><img src="party_flags images/shivsena_logo.png" alt="Shiv Sena Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/Shivsena_Symbol_Bow_And_Arrow.svg" alt="Shiv Sena Symbol"  class="party_symbol"></td>
+                        <td>Eknath Shinde</td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Shiv Sena (Uddhav Balasaheb Thackeray)</td>
+                        <td><img src="party_flags images/Shiv_Sena_UBT_Logo.jpeg" alt="Shiv Sena UBT Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/SS(UBT)_Symbol_Flaming_Torch.png" alt="Shiv Sena UBT Symbol"  class="party_symbol"></td>
+                        <td>Uddhav Thackeray</td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Maharashtra Navnirman Sena</td>
+                        <td><img src="party_flags images/Maharashtra_Navnirman_Sena_Official_Flag.jpg" alt="MNS Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/Mns-symbol-railway-engine.png" alt="MNS Symbol"  class="party_symbol"></td>
+                        <td>Raj Thackeray</td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Repulician Party of India</td>
+                        <td><img src="party_flags images/Republican_Parties_of_India.png" alt="RPI(A) Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/Republican_Party_of_India.jpg" alt="RPI(A) Symbol"  class="party_symbol"></td>
+                        <td></td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Janata Dal (United)</td>
+                        <td><img src="party_flags images/Janata_Dal_(United)_Flag.svg" alt="JDU Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/JDU_Symbol_Arrow.svg" alt="JDU Symbol"  class="party_symbol"></td>
+                        <td></td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Lok Janshakti Party</td>
+                        <td><img src="party_flags images/LJP_R_Logo.jpg" alt="LJP Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/Indian_Election_Symbol_Helicopter.jpg" alt="LJP Symbol"  class="party_symbol"></td>
+                        <td></td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Bahujan Samaj Party</td>
+                        <td><img src="party_flags images/bahujan-samaj-party.png" alt="BSP Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/Bahujan Samaj Party.png" alt="BSP Symbol"  class="party_symbol"></td>
+                        <td></td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Samajwadi Party</td>
+                        <td><img src="party_flags images/samajwadi-party-logo.png" alt="SP Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/Samajwadi Party_symbol.png" alt="SP Symbol"  class="party_symbol"></td>
+                        <td>Abu Azmi</td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                    <tr>
+                        <td>Aam Aadmi Party</td>
+                        <td><img src="party_flags images/Aam Aadmi Party Logo.png" alt="AAP Flag" class="party-flag"></td>
+                        <td><img src="party_symbol/AAP_Symbol.png" alt="AAP Symbol"  class="party_symbol"></td>
+                        <td></td>
+                        <td><div class="evm-button" onclick="selectParty(this)"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button class="submit-btn" onclick="confirmVote()">Submit Vote</button>
+
+        <!-- Confirmation Popup -->
+        <div id="vote-popup" class="popup">
+            <div class="popup-content">
+                <p>Are you sure you want to confirm your Vote?</p>
+                <button class="yes-btn" onclick="submitVote()">✔ Yes</button>
+                <button class="no-btn" onclick="closePopup()">✖ No</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="main_script.js"></script>
+</body>
+</html>

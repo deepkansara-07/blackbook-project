@@ -1,0 +1,1568 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #eaeaea;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.logo-duplicate{
+    display: none;
+}
+
+.sidebar {
+    background: linear-gradient(135deg, rgba(230, 255, 235), rgba(150, 224, 140, 0.7), rgba(95, 185, 100, 0.85));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    width: 248px;
+    height: 100vh;
+    margin-top: 5px;
+    margin-left: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    transition: width 0.3s ease;
+    transform: translateX(0);
+    z-index: 1001;
+}
+
+.menu .ec-logo {
+    height: 44px;
+    width: auto;
+    margin-left: 35px;
+    margin-top: -75px;
+}
+
+/* Sidebar Toggle Button */
+.sidebar .sidebar-toggle {
+    background: none;
+    border: none;
+    color: rgb(0, 0, 0);
+    width: 40px; /* Button width */
+    height: 40px; /* Button height */
+    border-radius: 50%; /* Circular shape */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 12px;
+    margin-top: 25px;
+    transition: background 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+}
+
+.sidebar .sidebar-toggle:hover{
+    
+    background: rgba(128, 128, 128, 0.596); /* Grey hover effect */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Same shadow to prevent "movement" */
+}
+
+.sidebar.collapsed {
+    width: 60px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    color: #000000;
+    text-decoration: none;
+    font-size: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.3s ease;
+}
+
+/* Active Link Style */
+.sidebar a.active {
+    background: rgba(255, 255, 255, 0.5); /* Highlighted effect */
+    color: #1b1b1b; /* Darker text for contrast */
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+  }
+
+/* Hover Effect for Links */
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    color: #1b1b1b;
+  }
+
+.sidebar a span {
+    margin-left: 15px;
+    display: inline-block;
+    overflow: hidden;
+    transition: opacity 0.3s;
+}
+
+.sidebar.collapsed a span {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+.sidebar hr.separator {
+    border: none;
+    border-top: 1px solid #3A506B;
+    margin: 0 15px;
+    margin-top: -15px;
+}
+
+.sidebar .menu {
+    flex-grow: 1;
+}
+
+.sidebar .bottom-options {
+    border-top: 1px solid #3A506B;
+    margin-bottom: 10px;
+}
+
+.content {
+    margin-left: 250px;
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.collapsed + .content {
+    margin-left: 80px;
+}
+
+/* Popup Styling */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.yes-btn, .no-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.yes-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.no-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+    .logo-duplicate{
+        height: 35px;
+        width: 40%;
+        margin-left: 56px;
+        margin-top: 15px;
+        display: block;
+    }
+
+    .sidebar {
+        width: 40px;
+        height: 40px;
+        margin-left: 12px;
+        margin-top: 15px;
+        overflow: hidden;
+        background: transparent;
+    }
+
+    .sidebar.expanded {
+        width: 200px;
+        height: 100%;
+        margin-top: 5px;
+        margin-left: 4px;
+        background: linear-gradient(135deg, rgba(230, 255, 235), rgba(150, 224, 140, 0.7), rgba(95, 185, 100, 0.85));
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar .sidebar-toggle {
+        background: none;
+        border: none;
+        color: rgb(0, 0, 0);
+        width: 40px; /* Button width */
+        height: 40px; /* Button height */
+        border-radius: 50%; /* Circular shape */
+        border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+        font-size: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 0px;
+        margin-top: 0px;
+        transition: background 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+    }
+
+    .sidebar.expanded .sidebar-toggle {
+        background: none;
+        border: none;
+        color: rgb(0, 0, 0);
+        width: 40px; /* Button width */
+        height: 40px; /* Button height */
+        border-radius: 50%; /* Circular shape */
+        border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+        font-size: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 12px;
+        margin-top: 20px;
+        transition: background 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+    }
+
+    .menu .ec-logo {
+        height: 36px;
+        width: 92%;
+        margin-left: 30px;
+        margin-top: -75px;
+    }
+
+    .sidebar hr.separator {
+        display: none;
+        margin-top: -20px;
+    }
+
+    .sidebar.expanded hr {
+        display: block;
+        margin-top: -20px;
+    }
+
+    .content {
+        margin-left: 0;
+    }
+
+    .sidebar.expanded + .content {
+        margin-left: 200px;
+    }
+}
+
+/* -------------------------------------------------------------------------------------- */
+
+
+/* Header Section */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; /* Stretches the header across the entire screen */
+    height: 65px;
+    background-color: #eaeaea;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    padding: 0 15px;
+    z-index: -1;
+}
+
+/* Divider Between Logo and Sidebar Button */
+.header .header-divider {
+    width: 1px;
+    height: 40%;
+    background-color: #ffffff50; /* Semi-transparent white divider */
+    margin: 0 10px;
+}
+
+.header .profile {
+    display: flex;
+    align-items: center;
+}
+
+.profile-logo {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    border: 1.5px solid white;
+    margin-right: 10px;
+    margin-top: 8px;
+}
+
+.profile span {
+    font-size: 16px;
+    color: rgb(0, 0, 0);
+    margin-right: 45px;
+    margin-top: 8px;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+    .profile-logo{
+        width: 35px;
+        height: 35px;
+        margin-top: 0px;
+        margin-right: 25px;
+    }
+    .profile span {
+        display: none;
+    }
+}
+
+/*----------------------------------------------------------------------*/
+/* Profile Sidebar */
+/* Open Sidebar Button */
+.open-sidebar {
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Sidebar Styling */
+.profile-sidebar {
+    position: fixed;
+    top: 10px;
+    left: -450px; /* Initially hidden */
+    width: 400px;
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(220, 220, 220, 0.85));
+    transition: left 0.4s ease;
+    z-index: 1000;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+/* Close Button */
+.close-bton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: red;
+    color: white;
+    border: none;
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Profile Card Styling */
+.profile-card {
+    background: #f1f8e9;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.profile-card h4{
+    font-size: 18px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.profile-image img{
+    position: relative;
+    width: 100px;
+    height: 120px;
+    margin-top: -10px;
+    margin-left: 5px;
+    border-radius: 5px;
+    border: 1px solid #101010;
+}
+
+/* Profile Details */
+.profile-details {
+    text-align: left;
+    margin-top: -120px;
+    margin-left: 130px;
+    font-size: 14px;
+}
+
+.profile-pan {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* User Details Form */
+.user-details-form {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.user-details-form h3 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.user-details-form label {
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.user-details-form input,
+.user-details-form select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.update-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.update-btn:hover {
+    background: #388e3c;
+}
+
+
+/* Voter ID Upload Section */
+.voter-id-upload {
+    background: #fff;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.voter-id-upload p {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Upload Button */
+#uploadVoterIdBtn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+#uploadVoterIdBtn:hover {
+    background: #0056b3;
+}
+
+/* Voter ID Preview */
+.voter-id-preview {
+    margin-top: 10px;
+}
+
+.voter-id-preview img {
+    width: 100px;
+    height: 60px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    object-fit: cover;
+}
+
+
+/* Voting Progress Section */
+.voting-status {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.voting-status h3 {
+    text-align: center;
+}
+
+/* Progress Bar */
+.progress-container {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 8px;
+    background: #fbc02d;
+    transition: width 0.3s ease-in-out;
+}
+
+/* Status List */
+.status-list {
+    margin-top: 10px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.status {
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.completed {
+    background: #4caf50;
+    color: white;
+}
+
+.pending {
+    background: #ff3d00;
+    color: white;
+}
+
+.not-done {
+    background: #8e8e8e;
+    color: white;
+}
+
+/* Profile Sidebar - Mobile Responsive */
+/* Default Sidebar Position (Hidden) */
+.profile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Fully off-screen initially */
+    width: 350px; /* Adjust width for mobile */
+    max-width: 90%; /* Prevent overflow */
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(220, 220, 220, 0.9));
+    transition: left 0.4s ease-in-out;
+    z-index: 1000;
+    padding: 15px;
+    border-radius: 0; /* Remove rounded corners for better fit */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+/* Sidebar Active State */
+.profile-sidebar.active {
+    left: 0; /* Slide in when opened */
+}
+
+/* Close Button */
+.close-bton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: red;
+    color: white;
+    border: none;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Profile Card - Smaller Layout */
+.profile-card {
+    background: #f1f8e9;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Profile Image Adjustments */
+.profile-image img {
+    width: 70px;
+    height: 90px;
+    margin-top: -10px;
+    margin-left: -220px;
+    border-radius: 8px;
+    border: 1px solid #101010;
+}
+
+/* Profile Details */
+.profile-details {
+    text-align: left;
+    font-size: 13px;
+    margin-top: -95px;
+    margin-left: 100px;
+}
+
+/* Form Adjustments */
+.user-details-form {
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Buttons & Inputs */
+.user-details-form input,
+.user-details-form select {
+    font-size: 14px;
+    padding: 8px;
+    width: 100%;
+}
+
+.update-btn {
+    font-size: 14px;
+    padding: 10px;
+}
+
+/* Upload Button */
+#uploadVoterIdBtn {
+    font-size: 14px;
+    padding: 8px;
+    width: 100%;
+}
+
+/* Adjustments for Small Screens */
+@media screen and (max-width: 480px) {
+    .profile-sidebar {
+        width: 100%; /* Full width for very small screens */
+    }
+
+    .profile-card {
+        padding: 8px;
+    }
+
+    .profile-details {
+        font-size: 12px;
+    }
+
+    .user-details-form input,
+    .user-details-form select {
+        font-size: 13px;
+    }
+
+    .update-btn {
+        font-size: 13px;
+        padding: 8px;
+    }
+}
+
+/* ---------------Voting_Portal Page Stytling----------------- */
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+}
+
+/* Ensure full-page scrolling */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    font-size: 24px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #007bff;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto; 
+}
+
+/* Table layout */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Fix table headers */
+thead th {
+    background-color: #007bff;
+    color: white;
+    z-index: 10;
+}
+
+/* Table cells */
+th, td {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+}
+
+.party-flag{
+    width: 40px;
+    height: 40px;
+}
+
+.party_symbol{
+    width: 40px;
+    height: 40px;
+}
+
+/* EVM Button */
+.evm-button {
+    width: 35px;
+    height: 25px;
+    border-radius: 15px;
+    background-color: red;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.evm-button.selected {
+    background-color: green;
+}
+
+/* Submit Button */
+.submit-btn {
+    margin-top: 20px;
+    padding: 12px 20px;
+    font-size: 16px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #218838;
+}
+
+/* Popup Styling */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.yes-btn, .no-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.yes-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.no-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* --------- Mobile Responsiveness --------- */
+@media (max-width: 768px) {
+    .container {
+        width: 98%;
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .party-flag, .party_symbol {
+        width: 30px;
+        height: 30px;
+    }
+
+    .evm-button {
+        width: 30px;
+        height: 20px;
+        border-radius: 10px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    h2 {
+        font-size: 18px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .party-flag, .party_symbol {
+        width: 25px;
+        height: 25px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .popup-content {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .yes-btn, .no-btn {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+}
+
+/* ------------------------------------- Support Page ---------------------------------------------------- */
+
+.main-content {
+    text-align: center;
+    margin-top: 55px;
+    padding: 0; /* Add padding for spacing */
+    height: 250px;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+#Support .main-content {
+    background-image: url(images/support-cover-v_a-tech-bg.avif);
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+#Support .main-content h2 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-top: 115px;
+    z-index: 1;
+}
+
+/* Styling for the tab buttons */
+#Support .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#Support .tab-button {
+    padding: 10px 15px;
+    font-size: 14px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#Support .tab-button:hover {
+    background-color: #0056b3;
+}
+
+/* Active button styling */
+#Support .tab-button.active {
+    background-color: #0056b3;
+}
+
+@media screen and (max-width: 768px) {
+    /* Make the main content responsive */
+    #Support .main-content {
+        margin-top: 10px;
+        padding: 15px; /* Add some padding */
+        height: auto; /* Adjust height dynamically */
+        width: 90%; /* Make it fit the screen */
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 10px;
+        box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+        background-size: cover; /* Ensure background fits */
+        background-position: center;
+    }
+
+    /* Adjust heading size for mobile */
+    #Support .main-content h2 {
+        font-size: 24px;
+        margin-top: 30px; /* Reduce margin */
+        text-align: center;
+    }
+
+    /* Adjust tab button layout for mobile */
+    #Support .buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); /* Auto adjusts */
+        gap: 5px; /* Space between buttons */
+        justify-content: center;
+        margin-top: 15px;
+    }
+
+    #Support .tab-button {
+        width: 100%; /* Make buttons stretch */
+        font-size: 12px;
+        padding: 15px 20px;
+    }
+}
+
+/*---------------------------------------------------------------*/
+
+/* Content Sections */
+#Support .content-section {
+    display: none;
+    max-width: 600px;
+    margin: auto;
+    margin-top: 15px;
+    text-align: left;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Show active section */
+#Support .active-section {
+    display: block;
+}
+
+/* FAQ Section Styling */
+#Support .faq-item {
+    background: linear-gradient(135deg, rgba(205, 222, 255, 0.9), white);
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    border-left: 5px solid #007bff;
+    box-shadow: 2px 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover Effect for FAQ */
+#Support .faq-item:hover {
+    background: linear-gradient(135deg, #f8f8f8, #ffffff);
+    transform: translateY(-2px);
+    box-shadow: 2px 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* FAQ Question Section */
+#Support .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    color: #333;
+    font-size: 18px;
+    transition: color 0.3s ease-in-out;
+}
+
+/* Change text color on hover */
+#Support .faq-item:hover .faq-question {
+    color: #007bff;
+}
+
+/* Dropdown icon styling */
+#Support .dropdown-icon {
+    font-size: 20px;
+    transition: transform 0.3s ease-in-out, color 0.3s;
+}
+
+/* Rotate and change color when active */
+#Support .faq-item.active .dropdown-icon {
+    transform: rotate(180deg);
+    color: #007bff;
+}
+
+/* FAQ answer section */
+#Support .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease-out, opacity 0.3s ease-in-out;
+}
+
+/* Show answer when active */
+#Support .faq-item.active .faq-answer {
+    max-height: 500px; /* Large enough to fit most answers */
+    opacity: 1;
+    margin-top: 12px;
+    padding-top: 8px;
+    color: #444;
+    border-top: 1px solid #ddd;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Mobile Responsive Tweaks */
+@media screen and (max-width: 768px) {
+    #Support .faq-item {
+        padding: 12px;
+    }
+
+    #Support .faq-question {
+        font-size: 16px;
+    }
+
+    #Support .faq-answer {
+        font-size: 14px;
+    }
+
+    #Support .dropdown-icon {
+        font-size: 18px;
+    }
+}
+
+/*----------------------------------------------------------*/
+/* Help Section */
+.help-section {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 700px;
+    border-radius: 10px;
+    border: 2px solid #6f42c1; /* Purple border */
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Add a subtle hover effect */
+.help-section:hover {
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Help Items */
+.help-item {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    border-left: 6px solid #6f42c1; /* Purple for inactive */
+    border-right: 2px solid transparent;
+    margin: 12px 0;
+    cursor: pointer;
+    box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover Effect */
+.help-item:hover {
+    background: linear-gradient(135deg, #f8f8f8, #ffffff);
+    transform: translateY(-2px);
+    box-shadow: 3px 5px 15px rgba(0, 0, 0, 0.15);
+    border-right: 2px solid #6f42c1; /* Keeps the purple theme */
+}
+
+/* Active State - Change border to Orange */
+.help-item.active {
+    border-left: 6px solid #fd7e14; /* Orange on active */
+    box-shadow: 2px 6px 18px rgba(253, 126, 20, 0.3);
+}
+
+/* Help Question */
+.help-question {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Dropdown Icon Styling */
+.dropdown-icon {
+    transition: transform 0.3s, color 0.3s;
+    font-size: 18px;
+}
+
+/* Rotate icon when active & change color */
+.help-item.active .dropdown-icon {
+    transform: rotate(180deg);
+    color: #fd7e14; /* Orange */
+}
+
+/* Answer Section */
+.help-answer {
+    display: none;
+    margin-top: 10px;
+    color: #444;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 10px;
+    border-top: 1px dashed #6f42c1;
+}
+
+/* Video Section */
+.video-container iframe {
+    margin-top: 20px;
+    width: 100%;
+    height: 250px;
+    border-radius: 10px;
+    border: 3px solid #6f42c1;
+}
+
+/* ---------------------------- */
+/* 📱 Mobile Responsiveness 📱 */
+/* ---------------------------- */
+@media (max-width: 768px) {
+    .help-section {
+        padding: 15px;
+        max-width: 95%;
+        border: 2px solid #fd7e14; /* Orange border for mobile */
+    }
+
+    .help-item {
+        padding: 14px;
+        border-left: 4px solid #6f42c1; /* Keep purple on mobile */
+    }
+
+    .help-question {
+        font-size: 14px;
+    }
+
+    .dropdown-icon {
+        font-size: 16px;
+    }
+
+    .help-answer {
+        font-size: 13px;
+    }
+
+    /* Video Section for Mobile */
+    .video-container iframe {
+        height: 200px;
+        border: 2px solid #fd7e14; /* Orange for mobile */
+    }
+}
+
+/*-------------------------------------------------------------*/
+/* Contact Support Section */
+.support-section {
+    background: white;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 750px;
+    border-radius: 10px;
+    border: 2px solid #008080; /* Teal border */
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover Effect */
+.support-section:hover {
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Contact Support Items */
+.support-item {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    border-left: 6px solid #008080; /* Teal for inactive */
+    border-right: 2px solid transparent;
+    margin: 12px 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover Effect */
+.support-item:hover {
+    background: linear-gradient(135deg, #f8f8f8, #ffffff);
+    transform: translateY(-2px);
+    box-shadow: 3px 5px 15px rgba(0, 0, 0, 0.15);
+    border-right: 2px solid #008080;
+}
+
+/* Active State - Change border to Coral */
+.support-item.active {
+    border-left: 6px solid #FF6F61; /* Coral on active */
+    box-shadow: 2px 6px 18px rgba(255, 111, 97, 0.3);
+}
+
+/* Heading Styling */
+.support-item h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 8px;
+    border-bottom: 2px dashed #008080;
+    padding-bottom: 5px;
+}
+
+/* Paragraph Styling */
+.support-item p {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #444;
+    line-height: 1.5;
+}
+
+/* Button Styling */
+.support-btn {
+    display: inline-block;
+    background: #008080;
+    color: white;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+/* Button Hover Effect */
+.support-btn:hover {
+    background-color: #FF4F40;
+    transform: scale(1.05);
+}
+
+/* Icon Inside Buttons */
+.support-btn i {
+    margin-right: 5px;
+}
+
+/* ---------------------------- */
+/* 📱 Mobile Responsiveness 📱 */
+/* ---------------------------- */
+@media (max-width: 768px) {
+    .support-section {
+        padding: 15px;
+        max-width: 95%;
+        border: 2px solid #FF6F61; /* Coral border for mobile */
+    }
+
+    .support-item {
+        padding: 14px;
+        border-left: 4px solid #008080; /* Keep teal on mobile */
+    }
+
+    .support-item h2 {
+        font-size: 18px;
+    }
+
+    .support-item p {
+        font-size: 14px;
+    }
+
+    .support-btn {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+}
+
+/*------------------------------------------------------------------------*/
+/* Technical Support Section */
+/* Reporting Technical Issues Section */
+.reporting-section {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 700px;
+    border-radius: 8px;
+    box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #dc3545; /* Red alert theme */
+}
+
+.reporting-section h2 {
+    font-size: 20px;
+    color: #dc3545;
+    display: flex;
+    align-items: center;
+}
+
+.reporting-section h2::before {
+    content: "⚠"; /* Alert icon */
+    font-size: 24px;
+    margin-right: 10px;
+}
+
+/* Form Styling */
+#technical-issue-form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-top: 10px;
+}
+
+#technical-issue-form label {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#technical-issue-form input,
+#technical-issue-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#technical-issue-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.report-btn {
+    background-color: #dc3545;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.report-btn:hover {
+    background-color: #c82333;
+}
+
+#issue-message {
+    color: #28a745;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Styling for Update & 2FA Sections */
+.update-section, .security-section {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 700px;
+    border-radius: 8px;
+    box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #007bff;
+}
+
+.update-section h2, .security-section h2 {
+    font-size: 20px;
+    color: #007bff;
+}
+
+.update-section ul, .security-section ul {
+    padding-left: 20px;
+    list-style: none;
+}
+
+.update-section li, .security-section li {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+.update-section li::before, .security-section li::before {
+    content: "✔"; /* Checkmark for each step */
+    color: green;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Security Section Styling */
+.security-section {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 700px;
+    border-radius: 8px;
+    box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #28a745; /* Green security theme */
+}
+
+.security-section h2 {
+    font-size: 20px;
+    color: #28a745;
+}
+
+.security-section ul {
+    padding-left: 20px;
+    list-style: none;
+}
+
+.security-section li {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+.security-section li::before {
+    content: "✔"; /* Checkmark for security steps */
+    color: green;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Feedback Section */
+.feedback-section {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 700px;
+    border-radius: 8px;
+    box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #ff9800; /* Orange feedback theme */
+}
+
+.feedback-section h2 {
+    font-size: 20px;
+    color: #ff9800;
+}
+
+.feedback-section ul {
+    padding-left: 20px;
+    list-style: none;
+}
+
+.feedback-section li {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+.feedback-section li::before {
+    content: "✔"; /* Checkmark for steps */
+    color: orange;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Form Styling */
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.feedback-btn {
+    background-color: #ff9800;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.feedback-btn:hover {
+    background-color: #e68900;
+}

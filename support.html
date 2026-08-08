@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Main Interface</title>
+    <link rel="stylesheet" href="support.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <img src="images/Main Logo copy.png" alt="Election Commission Logo" class="logo-duplicate">
+    <div class="sidebar" id="sidebar">
+        <div class="menu">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="" class="">
+                <img src="images/Main Logo copy.png" alt="Election Commission Logo" class="ec-logo">
+                <span></span>
+            </a>
+            
+            <hr class="separator">
+            
+            <a href="home.html" onclick="setActive('home.html', this)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="about.html" onclick="setActive('about.html', this)">
+                <i class="fas fa-info-circle"></i>
+                <span>About Us</span>
+            </a>
+
+            <a href="support.html" class="active" onclick="setActive(this)">
+                <i class="fas fa-life-ring"></i>
+                <span>Support</span>
+            </a>
+            
+            <a href="receipt.html" onclick="setActive('receipt.html', this)">
+                <i class="fas fa-receipt"></i>
+                <span>Receipt</span>
+            </a>
+            
+            <a href="announcements.html" onclick="setActive(this)">
+                <i class="fas fa-bullhorn"></i>
+                <span>Announcements</span>
+            </a>
+        </div>
+        <div class="bottom-options">
+            <a href="#" onclick="openProfileSidebar()" onclick="setActive('profile.html', this)">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            
+            <a href="#" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="content">
+        <header class="header">
+            <div class="profile">
+                <img src="images/user.png" alt="Profile Logo" class="profile-logo">
+                <span>Welcome, User!</span>
+            </div>
+        </header>
+        
+        <div id="Support" style="display: contents;">
+            <main class="main-content">
+                <h2>Help and Support</h2>
+            </main>
+            
+            <!-- Support Buttons -->
+            <div class="buttons">
+                <button class="tab-button active" onclick="openSection('faqs', this)">FAQs</button>
+                <button class="tab-button" onclick="openSection('help-center', this)">Help Center</button>
+                <button class="tab-button" onclick="openSection('contact-support', this)">Contact Support</button>
+                <button class="tab-button" onclick="openSection('technical-support', this)">Technical Support</button>
+                <button class="tab-button" onclick="openSection('security', this)">Security & Privacy</button>
+                <button class="tab-button" onclick="openSection('feedback', this)">Feedback & Suggestions</button>
+            </div>
+
+             <!-- FAQ Section -->
+            <div id="faqs" class="content-section active-section">
+                <h2>Frequently Asked Questions</h2>
+            
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How does the digital voting system work? 
+                        <span class="dropdown-icon" onclick="toggleAnswer(this)">▼</span>
+                    </div>
+                    <div class="faq-answer">Voters log in using credentials, verify identity, and cast their votes securely.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is online voting secure?
+                        <span class="dropdown-icon" onclick="toggleAnswer(this)">▼</span>
+                    </div>
+                    <div class="faq-answer">Yes, we use encryption, two-factor authentication, and secure databases.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What are the eligibility criteria to vote online?
+                        <span class="dropdown-icon" onclick="toggleAnswer(this)">▼</span>
+                    </div> 
+                    <div class="faq-answer">You must have a valid voter ID and be registered in the system.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What should I do if I forget my login credentials?
+                        <span class="dropdown-icon" onclick="toggleAnswer(this)">▼</span>
+                    </div>
+                    <div class="faq-answer">Use the password reset feature or contact support for assistance.</div>
+                </div>
+            </div>
+
+            <!-- Placeholder Sections -->
+            <!-- Help Center Section -->
+            <div id="help-center" class="content-section">
+                <h1 class="title">Help Center</h1>
+
+        <!-- Step-by-Step Guide Section -->
+        <div class="help-section">
+            <h2>Step-by-Step Guide</h2>
+            <div class="help-item">
+                <div class="help-question" onclick="toggleHelp(this)">
+                    How to register for digital voting?
+                    <span class="dropdown-icon">▼</span>
+                </div>
+                <div class="help-answer">
+                    <p>1. Visit the official digital voting website.</p>
+                    <p>2. Click on ‘Register’ and enter your details.</p>
+                    <p>3. Verify your identity with Aadhaar or Voter ID.</p>
+                    <p>4. Set up a secure password and submit your registration.</p>
+                </div>
+            </div>
+
+            <div class="help-item">
+                <div class="help-question" onclick="toggleHelp(this)">
+                    How to log in and cast your vote securely?
+                    <span class="dropdown-icon">▼</span>
+                </div>
+                <div class="help-answer">
+                    <p>1. Go to the login page and enter your credentials.</p>
+                    <p>2. Complete the authentication process.</p>
+                    <p>3. Select your candidate and confirm your vote.</p>
+                    <p>4. You will receive a confirmation receipt.</p>
+                </div>
+            </div>
+
+            <div class="help-item">
+                <div class="help-question" onclick="toggleHelp(this)">
+                    Understanding the verification and authentication process.
+                    <span class="dropdown-icon">▼</span>
+                </div>
+                <div class="help-answer">
+                    <p>We use two-factor authentication (OTP & biometric verification) to ensure security.</p>
+                    <p>Make sure your details match your official records to avoid issues.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Troubleshooting Guide Section -->
+        <div class="help-section">
+            <h2>Troubleshooting Guide</h2>
+
+            <div class="help-item">
+                <div class="help-question" onclick="toggleHelp(this)">
+                    Fixing login issues.
+                    <span class="dropdown-icon">▼</span>
+                </div>
+                <div class="help-answer">
+                    <p>Check if your username and password are correct.</p>
+                    <p>Reset your password if you forgot it.</p>
+                    <p>Ensure your internet connection is stable.</p>
+                </div>
+            </div>
+
+            <div class="help-item">
+                <div class="help-question" onclick="toggleHelp(this)">
+                    Resolving browser and device compatibility problems.
+                    <span class="dropdown-icon">▼</span>
+                </div>
+                <div class="help-answer">
+                    <p>Use the latest version of Chrome, Firefox, or Edge.</p>
+                    <p>Ensure your device meets the minimum system requirements.</p>
+                </div>
+            </div>
+
+            <div class="help-item">
+                <div class="help-question" onclick="toggleHelp(this)">
+                    Clearing cache and cookies for optimal performance.
+                    <span class="dropdown-icon">▼</span>
+                </div>
+                <div class="help-answer">
+                    <p>Go to your browser settings and clear cache & cookies.</p>
+                    <p>Restart the browser and try logging in again.</p>
+                </div>
+            </div>
+            <!-- Video Tutorials Section -->
+            <div class="help-section">
+                <h2>Video Tutorials</h2>
+
+            <div class="video-container">
+                <h3>Guided walkthrough on the voting process</h3>
+                <iframe width="520" height="315" src="https://www.youtube.com/embed/example1" frameborder="0" allowfullscreen></iframe>
+            </div>
+
+            <div class="video-container">
+                <h3>Tips for a smooth voting experience</h3>
+                <iframe width="520" height="315" src="https://www.youtube.com/embed/example2" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        </div>
+
+            </div>
+            
+            <div id="contact-support" class="content-section">
+                <h1 class="title">Contact Support</h1>
+                <div class="support-section">
+                    <div class="support-item">
+                        <h2>📢 Live Chat Support</h2>
+                        <p>Get instant assistance from our support team.</p>
+                        <button class="support-btn" onclick="startChat()">Start Live Chat</button>
+                    </div>
+        
+                    <div class="support-item">
+                        <h2>📧 Email Support</h2>
+                        <p>Send your queries to <a href="mailto:support@digitalvoting.in">support@digitalvoting.in</a>.</p>
+                    </div>
+        
+                    <div class="support-item">
+                        <h2>📞 Phone Support</h2>
+                        <p>Call our helpline at <strong>1800-XXX-XXXX</strong></p>
+                        <p>Available: <strong>9 AM - 6 PM, Monday to Saturday</strong></p>
+                    </div>
+        
+                    <div class="support-item">
+                        <h2>🏛 Government Election Commission Helpline</h2>
+                        <p>For official support, visit the <a href="https://eci.gov.in/" target="_blank">Election Commission of India</a>.</p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div id="technical-support" class="content-section">
+                <h1 class="title">Technical Support</h1>
+                
+                <!-- Reporting Technical Issues Section -->
+                <div class="reporting-section">
+                    <h2>Reporting Technical Issues</h2>
+                    <p>If you encounter any technical problems, please describe them below:</p>
+                
+                    <form id="technical-issue-form">
+                        <label for="issue-name">Your Name:</label>
+                        <input type="text" id="issue-name" required>
+                
+                        <label for="issue-email">Your Email:</label>
+                        <input type="email" id="issue-email" required>
+                
+                        <label for="issue-description">Describe the Issue:</label>
+                        <textarea id="issue-description" required></textarea>
+                
+                        <label for="issue-screenshot">Upload Screenshot (Optional):</label>
+                        <input type="file" id="issue-screenshot">
+                
+                        <button type="submit" class="report-btn">Submit Issue</button>
+                    </form>
+                
+                    <p id="issue-message"></p>
+                </div>
+
+                <!-- Updating Personal Details Section -->
+                <div class="update-section">
+                    <h2>📝 Updating Personal Details</h2>
+                    <p>To update your voter information, follow these steps:</p>
+                    <ul>
+                        <li>Log in to your account.</li>
+                        <li>Go to the 'Profile' section.</li>
+                        <li>Click 'Edit' and update the required details.</li>
+                        <li>Submit the changes for verification.</li>
+                    </ul>
+                </div>
+
+                <!-- 2FA Setup Section -->
+                <div class="security-section">
+                    <h2>🔒 Two-Factor Authentication (2FA) Setup</h2>
+                    <p>Enhance your security by enabling 2FA. Steps:</p>
+                    <ul>
+                        <li>Go to 'Security Settings' in your account.</li>
+                        <li>Enable 2FA and select your preferred method (OTP, Authenticator App).</li>
+                        <li>Follow the on-screen instructions to complete the setup.</li>
+                    </ul>
+                </div>
+
+
+            </div>
+            
+            <div id="security" class="content-section">
+                <h1 class="title">Security & Privacy</h1>
+                 <!-- Data Protection Section -->
+                <div class="security-section">
+                    <h2>🛡 Data Protection Measures</h2>
+                    <p>Your data is securely stored and processed using advanced security protocols:</p>
+                    <ul>
+                        <li>All personal data is encrypted and stored in secure government servers.</li>
+                        <li>Access to voter data is restricted to authorized personnel only.</li>
+                        <li>Regular security audits are conducted to ensure compliance with privacy laws.</li>
+                    </ul>
+                </div>
+
+                <!-- End-to-End Encryption Section -->
+                <div class="security-section">
+                    <h2>🔐 End-to-End Encryption</h2>
+                    <p>We use the highest level of encryption to protect your vote:</p>
+                    <ul>
+                        <li>Votes are encrypted using AES-256 encryption.</li>
+                        <li>Each vote is digitally signed to prevent tampering.</li>
+                        <li>Only the official election servers can decrypt the votes for counting.</li>
+                    </ul>
+                </div>
+
+                <!-- Fraud Prevention Section -->
+                <div class="security-section">
+                    <h2>🚨 Fraud Prevention</h2>
+                    <p>To prevent hacking, identity theft, and fake votes, we have implemented:</p>
+                    <ul>
+                        <li>Multi-factor authentication (MFA) for voter login.</li>
+                        <li>AI-based fraud detection to identify suspicious activities.</li>
+                        <li>Secure biometric verification for voter authentication.</li>
+                    </ul>
+                </div>
+
+
+            </div>
+            
+            <div id="feedback" class="content-section">
+                <h1 class="title">Feedback & Suggestions</h1>
+                
+                <!-- User Feedback Form -->
+                <div class="feedback-section">
+                    <h2>🌟 User Feedback Form</h2>
+                    <p>Share your experience with our digital voting system:</p>
+                    <form id="feedback-form">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" required>
+
+                        <label for="email">Your Email:</label>
+                        <input type="email" id="email" required>
+
+                        <label for="feedback">Your Feedback:</label>
+                        <textarea id="feedback" rows="4" required></textarea>
+
+                        <button type="submit" class="feedback-btn">Submit Feedback</button>
+                    </form>
+
+                    <p id="feedback-message"></p>
+                </div>
+
+                <!-- Report Issues Section -->
+                <div class="feedback-section">
+                    <h2>🚨 Report Issues</h2>
+                    <p>If you notice any suspicious activity or system malfunctions, please let us know.</p>
+                    <ul>
+                        <li>Provide details about the issue.</li>
+                        <li>Attach screenshots if necessary.</li>
+                        <li>We will review and take appropriate action.</li>
+                    </ul>
+                </div>
+
+                <!-- Improvement Recommendations Section -->
+                <div class="feedback-section">
+                    <h2>💡 Improvement Recommendations</h2>
+                    <p>Help us enhance the online voting experience by suggesting improvements.</p>
+                    <ul>
+                        <li>New features you’d like to see.</li>
+                        <li>Ways to improve security and user experience.</li>
+                        <li>Feedback on the current system.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div> 
+        
+        <!-- Profile Sidebar -->
+        <div class="profile-sidebar" id="profileSidebar">
+            <button class="close-bton" onclick="toggleSidebar1()">×</button>
+
+            <!-- Profile Card -->
+            <div class="profile-card">
+                <h4>Election Commission of India</h4>
+                <div class="profile-image">
+                    <img src="images/user-image.png" id="profilePic" alt="Profile">
+                </div>
+                <div class="profile-details">
+                    <label>नाम: <span id="hindiName">________</span></label> <br>
+                    <label>Name: <span id="name">________</span></label> <br>
+                    <label>पिता का नाम: <span id="hindiFatherName">________</span></label> <br>
+                    <label>Father's Name: <span id="fatherName">________</span></label> <br>
+                    <label>Gender / लिंग: <span id="gender">________</span></label> <br>
+                    <label>Date of Birth / Age: <span id="dob">________</span></label>
+                </div>
+                <div class="profile-pan">XXXXXXXXXXXXXXX</div>
+            </div>
+            
+            <!-- User Input Form -->
+            <div class="user-details-form">
+                <h3>Update Your Details</h3>
+                <label for="inputHindiName">नाम:</label>
+                <input type="text" id="inputHindiName" placeholder="Enter Hindi Name">
+
+                <label for="inputName">Name:</label>
+                <input type="text" id="inputName" placeholder="Enter Name">
+
+                <label for="inputHindiFatherName">पिता का नाम:</label>
+                <input type="text" id="inputHindiFatherName" placeholder="Enter Hindi Father's Name">
+
+                <label for="inputFatherName">Father's Name:</label>
+                <input type="text" id="inputFatherName" placeholder="Enter Father's Name">
+
+                <label for="inputGender">Gender:</label>
+                <select id="inputGender">
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="inputDOB">Date of Birth:</label>
+                <input type="date" id="inputDOB">
+
+                <button onclick="updateProfile()" class="update-btn">Update Details</button>
+            </div>
+
+            <!-- Voter ID Upload Section -->
+            <div class="voter-id-upload">
+                <p>Upload Scanned Copy of your Election ID/Voter ID:</p>
+                <button id="uploadVoterIdBtn">Upload Voter ID</button>
+                <input type="file" id="voterIdUpload" accept="image/*" style="display: none;">
+                <div class="voter-id-preview" id="voterIdPreviewContainer">
+                    <img id="voterIdImage" src="" alt="Voter ID Preview" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Voting Progress Section -->
+            <div class="voting-status">
+                <h3>Voting Procedure Status</h3>
+
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <!-- <p>Status <strong>1 of 4</strong></p> -->  
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 25%;"></div>
+                    </div>
+                    <p class="progress-text">Your progress: <span>75% left to complete</span></p>
+                </div>
+
+                <!-- Status List -->
+                <div class="status-list">
+                    <div class="status-item">
+                        <span>Registration Process</span>
+                        <span class="status completed">✔ Completed</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Voter's Details confirmation</span>
+                        <span class="status pending" id="detailsConfirmationStatus">✖ Pending</span>
+                    </div>
+                    <div class="status-item">
+                        <span>ID Verification</span>
+                        <span class="status not-done">✖ Not Done</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Voting Status</span>
+                        <span class="status pending">✖ Pending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logout Popup -->
+        <div id="logoutPopup" class="popup">
+            <div class="popup-content">
+                <p>Are you sure you want to Logout your account?</p>
+                <button class="yes-btn" onclick="logout()">Yes <i class="fas fa-check"></i></button>
+                <button class="no-btn" onclick="closeLogoutPopup()">No <i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+    </div>
+    
+       
+
+    <script src="main_script.js"></script>
+</body>
+</html>

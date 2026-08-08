@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Login & Registration</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <header> <!--
+        <img src="logo.png" alt="Election Commission Logo" class="logo">
+        <p id="logo-text">मतदाता सेवा पोर्टल<br>VOTERS' SERVICE PORTAL</p> -->
+        <div class="logo">
+            <img src="index/logo.png" alt="Election Commission Logo" class="logo-image">
+            <p id="logo-text">मतदाता सेवा पोर्टल<br>VOTERS' SERVICE PORTAL</p>
+        </div>
+        <nav class="navigation">
+            <select id="languageSelector">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="mr">मराठी</option>
+                <option value="gu">ગુજરાતી</option>
+                <option value="ta">தமிழ்</option>
+                <option value="bn">বাংলা</option>
+            </select>
+        </nav>
+    </header>
+    <div class="wrapper">
+        
+    
+        <!-- Login Form -->
+        <div class="form-box login">
+            <h2 data-translate="login">Login</h2>
+            <form action="#" id="loginForm">
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="id-card"></ion-icon></span>
+                    <input type="text" id="voterIdLogin" required>
+                    <label data-translate="voterId">Enter Voter ID</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="person"></ion-icon></span>
+                    <input type="text" id="nameLogin" required>
+                    <label data-translate="name">Enter Name</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                    <input type="password" id="passwordLogin" required>
+                    <label data-translate="password">Enter Password</label>
+                </div>
+                <a href="home.html" class="btn" data-translate="login">Login</a>
+                <div class="login-register">
+                    <p>Don't have an account? <a href="register.html" class="register-link">Register</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    
+        <script src="login.js"></script>
+    </body>
+    </html>

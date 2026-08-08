@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Main Interface</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <img src="images/Main Logo copy.png" alt="Election Commission Logo" class="logo-duplicate">
+    <div class="sidebar" id="sidebar">
+        <div class="menu">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="" class="">
+                <img src="images/Main Logo copy.png" alt="Election Commission Logo" class="ec-logo">
+                <span></span>
+            </a>
+            
+            <hr class="separator">
+            
+            <a href="home.html" class="active" onclick="setActive('home.html', this)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="about.html" onclick="setActive('about.html', this)">
+                <i class="fas fa-info-circle"></i>
+                <span>About Us</span>
+            </a>
+
+            <a href="support.html" onclick="setActive('support.html', this)">
+                <i class="fas fa-life-ring"></i>
+                <span>Support</span>
+            </a>
+            
+            <a href="receipt.html" onclick="setActive('receipt.html', this)">
+                <i class="fas fa-receipt"></i>
+                <span>Receipt</span>
+            </a>
+            
+            <a href="announcements.html" onclick="setActive('announcements.html', this)">
+                <i class="fas fa-bullhorn"></i>
+                <span>Announcements</span>
+            </a>
+        </div>
+        <div class="bottom-options">
+            <a href="#" class="open-sidebar" onclick="openProfileSidebar()" onclick="setActive('profile.html', this)">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>            
+            
+            <a href="#" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+    
+    <div class="content">
+        <header class="header">
+            <div class="profile">
+                <img src="images.png" alt="Profile Logo" class="profile-logo">
+                <span>Welcome, User!</span>
+            </div>
+        </header>
+        <div id="Home" style="display: contents;"></div>
+            <main class="main-content">
+                <img src="images/vote_image.png" alt="Voting Image" class="vote-image">
+                <h1>Ready to Cast Your Vote for a Digital India</h1>
+                <button class="button" id="voteButton">Begin Your Voting Journey Online Today!</button>
+            </main>
+
+            <hr class="separator">
+
+            <div class="party-cards">
+                <div class="card card-a">
+                    <div class="card-text">
+                        <h3>Bhartiya Janta Party</h3>
+                        <p class="short-description"><b>The Bharatiya Janata Party...</b></p>
+                        <p class="detailed-content">
+                            <b>The Bharatiya Janata Party (BJP)</b> was founded on <b>April 6, 1980.</b> It was established by leaders who split from the Janata Party, which was a coalition of parties that had come together to oppose the Emergency imposed by Indira Gandhi. <br>
+                            <b>Purpose Behind Creating BJP</b> <br>
+                            The primary purpose behind creating the BJP was to provide a political platform for the ideology of <b>Hindutva and Hindu nationalism.</b> The party aimed to <b>promote the cultural and religious heritage of India and to build a strong, unified state based on Hindu culture.</b> <br> 
+                            The BJP traces its roots to the Bharatiya Jana Sangh (BJS), which was formed in 1951 as the political wing of the Rashtriya Swayamsevak Sangh (RSS).
+                        </p>
+                    </div>
+                    <img src="images/bharatiya janata party logo3.png" alt="Party A Logo" class="party-logo">
+                </div>
+            
+                <div class="card card-b">
+                    <div class="card-text">
+                        <h3>Congress Party</h3>
+                        <p class="short-description"><b>The Indian National Congress...</b></p>
+                        <p class="detailed-content">
+                            <b>The Indian National Congress (INC)</b> was founded on <b>December 28, 1885.</b> It was established by Allan Octavian Hume, a retired British civil servant, along with other prominent Indian leaders of the time. <br>
+                            <b>Purpose Behind Creating INC</b> <br>
+                            The primary purpose behind creating the INC was to <b>provide a platform for civil and political dialogue between educated Indians and the British colonial government.</b> The party aimed to promote moderate political reforms and Indian representation under British rule. Initially, it sought to foster a climate of polite dialogue and cooperation, hoping to influence British policies in favor of Indian interests. <br>
+                            Over time, the INC evolved into a central force in India's freedom struggle, playing a significant role in the country's independence movement. Under the leadership of figures like Mahatma Gandhi, the party adopted non-violent resistance strategies and became a symbol of India's quest for self-governance.
+
+                        </p>
+                    </div>
+                    <img src="images/inc_logo.png" alt="Party B Logo" class="party-logo">
+                </div>
+            
+                <div class="card card-c">
+                    <div class="card-text">
+                        <h3>Nationalist Congress Party</h3>
+                        <p class="short-description"><b>The Nationalist Congress Party...</b></p>
+                        <p class="detailed-content">
+                            <b>The Nationalist Congress Party (NCP)</b> was founded on <b>June 10, 1999.</b> It was established by <b>Sharad Pawar, Purno Sangma, and Tariq Anwar</b> after they split from the Indian National Congress (INC). <br>
+                            <b>Purpose Behind Creating NCP</b> <br>
+                            The primary purpose behind creating the NCP was to provide a political platform for leaders who were dissatisfied with the leadership of the INC at the time. The split occurred due to disagreements over the leadership of Italian-born Sonia Gandhi, as some members of the INC believed that only an Indian-born leader should head the party. <br>
+                            The NCP aimed to promote <b>secularism, social justice, and economic development</b>, focusing on the <b>interests of farmers, laborers, and other marginalized sections of society.</b>
+                        </p>
+                    </div>
+                    <img src="images/NCP.jpg" alt="Party C Logo" class="party-logo">
+                </div>
+
+                <!-- Row 2 -->
+                <div class="card card-a">
+                    <div class="card-text">
+                        <h3>Communist Party of India</h3>
+                        <p class="short-description"><b>The Communist Party of Ind...</b></p>
+                        <p class="detailed-content">
+                            <b>The Communist Party of India (CPI)</b> was founded on <b>December 26, 1925.</b> It was established by leaders like <b>M.N. Roy, Abani Mukherji,</b> and others who were inspired by Marxist and socialist ideals. <br>
+                            <b>Purpose Behind Creating CPI</b> <br>
+                            The primary purpose behind creating the CPI was to advocate for <b>radical societal changes based on Marxist and socialist principles.</b> 
+                            The party aimed to <b>address the deep-rooted economic inequalities and class hierarchies in India,</b> which they believed could not be effectively tackled by the existing nationalist strategies. <br>
+                            The CPI sought to merge anti-colonial nationalism with socialism and class consciousness, promoting the idea of a socialist state in India.
+                        </p>
+                    </div>
+                    <img src="images/Communist-Party-of-India-CPI.jpg" alt="Party D Logo" class="party-logo">
+                </div>
+    
+                <div class="card card-b">
+                    <div class="card-text">
+                        <h3>Communist Party of India (Marxist)</h3>
+                        <p class="short-description"><b>The Communist Party of Ind...</b></p>
+                        <p class="detailed-content">
+                            <b>The Communist Party of India (Marxist) (CPI(M))</b> was founded on <b>November 7, 1964.</b> It emerged from a split within the Communist Party of India (CPI) due to ideological differences and disagreements over the approach to the party's leadership and policies.
+                            <b>Purpose Behind Creating CPI(M)</b> <br>
+                            The primary purpose behind creating the CPI(M) was <b>to continue the struggle for socialism and the rights of the working class and marginalized communities in India.</b> The party aimed to <b>promote Marxist-Leninist ideology</b> and <b>advocate for the equitable distribution of resources.</b> <br>
+                            CPI(M) focused on empowering workers, farmers, and the underprivileged, and it sought to address socio-economic disparities through its policies and governance.
+                        </p>
+                    </div>
+                    <img src="images/Cpim Logo Png Image.jpg" alt="Party E Logo" class="party-logo">
+                </div>
+
+                <div class="card card-c">
+                    <div class="card-text">
+                        <h3>Aam Aadmi Party (AAP)</h3>
+                        <p class="short-description"><b>The Aam Aadmi Party (AAP)...</b></p>
+                        <p class="detailed-content">
+                            <b>The Aam Aadmi Party (AAP)</b> was founded on <b>November 26, 2012</b> by <b>Arvind Kejriwal</b> and his colleagues. The party emerged from the 2011 Indian anti-corruption movement led by <b>social activist Anna Hazare.</b> <br>
+                            <b>Purpose Behind Creating AAP</b> <br>
+                            The primary purpose behind creating the AAP was <b>to address the widespread corruption in Indian politics and governance.</b> The party aimed <b>to bring about transparency, accountability, and good governance</b> by incorporating the <b>principles of welfarism, Indian nationalism, and populism.</b> <br>
+                            The AAP sought to provide a <b>political platform for the common people (Aam Aadmi)</b> and ensure their <b>voices were heard in the political arena.</b>
+                        </p>
+                    </div>
+                    <img src="images/Aam Aadmi Party Logo.png" alt="Party F Logo" class="party-logo">
+                </div>
+
+                <!-- Row 3 -->
+                <div class="card card-a">
+                    <div class="card-text">
+                        <h3>Bahujan Samaj Party</h3>
+                        <p class="short-description"><b>The Bahujan Samaj Party (BSP)...</b></p>
+                        <p class="detailed-content">
+                            <b>The Bahujan Samaj Party (BSP)</b> was founded on <b>April 14, 1984</b> by <b>Kanshi Ram.</b> The party was established to represent the interests of the Bahujan Samaj, which includes <b>Scheduled Castes, Scheduled Tribes, Other Backward Classes (OBCs), and religious minorities.</b> <br>
+                            <b>Purpose Behind Creating BSP</b> <br>
+                            The primary purpose behind creating the BSP was to <b>advocate for social justice, equality, and economic development for marginalized communities.</b> The party aimed to <b>challenge the existing socio-political order and uplift the oppressed sections of society.</b> <br>
+                            Inspired by the philosophy of B.R. Ambedkar, Jyotiba Phule, Narayana Guru, Chhatrapati Shahuji Maharaj, and Gautama Buddha, the BSP sought to create a pan-Indian movement to unite the oppressed classes across regional and linguistic boundaries.
+                        </p>
+                    </div>
+                    <img src="images/bahujan-samaj-party.png" alt="Party D Logo" class="party-logo">
+                </div>
+    
+                <div class="card card-b">
+                    <div class="card-text">
+                        <h3>Samajwadi Party</h3>
+                        <p class="short-description"><b>The Samajwadi Party (SP)...</b></p>
+                        <p class="detailed-content">
+                            <b>The Samajwadi Party (SP)</b> was founded on <b>October 4, 1992</b> by <b>Mulayam Singh Yadav.</b> The party was established following a split from the Janata Dal. <br>
+                            <b>Purpose Behind Creating SP</b> <br>
+                            The primary purpose behind creating the SP was to represent the interests of the socially oppressed sections of society, <b>particularly the Other Backward Classes (OBCs) and Muslims.</b> The party aimed to <b>promote social justice, equality, and economic progress</b> for these marginalized communities. <br>
+                            Inspired by the principles of Ram Manohar Lohia, the SP focused on grassroots-level politics and non-violent demonstrations to uplift the poorest and most depressed sections of society.
+                        </p>
+                    </div>
+                    <img src="images/samajwadi-party-logo.png" alt="Party E Logo" class="party-logo">
+                </div>
+
+                <div class="card card-c">
+                    <div class="card-text">
+                        <h3>Lok Janshakti Party</h3>
+                        <p class="short-description"><b>The Lok Janshakti Party...</b></p>
+                        <p class="detailed-content">
+                            <b>The Lok Janshakti Party (LJP)</b> was founded on <b>November 28, 2000</b> by <b>Ram Vilas Paswan.</b> <br>
+                            <b>Purpose Behind Creating LJP</b> <br>
+                            The primary purpose behind creating the LJP was <b>to provide a political platform for the Dalit community and other marginalized sections of society.</b> The party aimed to <b>promote social justice, equality, and economic development</b> for these communities. <br>
+                            Ram Vilas Paswan, the founder, sought to <b>address the issues faced by the Dalits</b> and ensure their <b>representation in governance and politics.</b>
+                        </p>
+                    </div>
+                    <img src="images/LJP_R_Logo.jpg" alt="Party F Logo" class="party-logo">
+                </div>
+
+                <!-- Row 4 -->
+                <div class="card card-a">
+                    <div class="card-text">
+                        <h3>Shiv Sena</h3>
+                        <p class="short-description"><b><b>Shiv Sena</b> was founded on...</b></p>
+                        <p class="detailed-content">
+                            <b>Shiv Sena</b> was founded on <b>June 19, 1966</b> by <b>Bal Thackeray.</b> The party was established in Mumbai (then Bombay) with the primary purpose of <b>advocating for the rights and interests of the Marathi-speaking population.</b> 
+                            Initially, Shiv Sena focused on <b>promoting Marathi regionalism</b> and ensuring that Maharashtrians received preferential treatment in jobs and other opportunities. <br>
+                            <b>Purpose Behind Creating Shiv Sena</b> <br>
+                            The main objectives behind creating Shiv Sena were: <br>
+                            <b>1. Marathi Pride:</b> To promote the cultural and economic interests of the Marathi-speaking community. <br>
+                            <b>2. Anti-Migrant Sentiment:</b> To address the perceived threat from migrants from other parts of India, particularly southern India, who were seen as taking away jobs from local Maharashtrians. <br>
+                            <b>3. Hindutva Ideology:</b> Over time, the party's ideology evolved to include broader Hindu nationalist themes. <br>
+
+                        </p>
+                    </div>
+                    <img src="images/shivsena_logo.png" alt="Party D Logo" class="party-logo">
+                </div>
+        
+                <div class="card card-b">
+                    <div class="card-text">
+                        <h3>Shiv Sena - Uddhav Balasaheb Thackeray</h3>
+                        <p class="short-description"><b>Shiv Sena (Uddhav Balasa...</b></p>
+                        <p class="detailed-content">
+                            <b>Shiv Sena (Uddhav Balasaheb Thackeray)</b> was formed on <b>October 10, 2022.</b> This faction emerged following a split in the original Shiv Sena due to internal conflicts and disagreements over leadership and ideology.
+                            <b>Purpose Behind Creating Shiv Sena (Uddhav Balasaheb Thackeray)</b> <br>
+                            The primary purpose behind creating this faction was to continue the legacy of Bal Thackeray under the leadership of Uddhav Thackeray. The party aimed to <b>uphold the principles of Hindutva, Marathi regionalism, and social conservatism,</b> while also <b>focusing on the welfare and rights of the Marathi-speaking population.</b> <br>
+                            This faction sought to maintain its distinct identity and political agenda separate from the other faction led by Eknath Shinde
+                        </p>
+                    </div>
+                    <img src="images/Shiv_Sena_UBT_Logo.jpeg" alt="Party E Logo" class="party-logo">
+                </div>
+    
+                <div class="card card-c">
+                    <div class="card-text">
+                        <h3>Maharashtra Navnirman Sena (MNS)</h3>
+                        <p class="short-description"><b>The Maharashtra Navnirman...</b></p>
+                        <p class="detailed-content">
+                            <b>The Maharashtra Navnirman Sena (MNS)</b> was founded on <b>March 9, 2006</b> by <b>Raj Thackeray,</b> who split from the Shiv Sena due to differences with his cousin Uddhav Thackeray over leadership and decision-making. <br>
+                            <b>Purpose Behind Creating MNS</b> <br>
+                            The primary purpose behind creating MNS was <b>to address issues related to the development and welfare of Maharashtra.</b> Raj Thackeray aimed to build a political awareness around the state's development issues and give them a central stage in national politics. <br>
+                            The party focuses on <b>promoting Marathi regionalism, Hindutva, and economic nationalism,</b> while also addressing the concerns of the local population.
+                        </p>
+                    </div>
+                    <img src="images/Maharashtra_Navnirman_Sena_Official_Flag.jpg" alt="Party F Logo" class="party-logo">
+                </div>
+
+                <!-- Row 5 -->
+                <div class="card card-a">
+                    <div class="card-text">
+                        <h3>Repulician Party of India (RPI(A))</h3>
+                        <p class="short-description"><b>The Republican Party of India...</b></p>
+                        <p class="detailed-content">
+                            <b>The Republican Party of India (Athawale),</b> also known as <b>RPI(A),</b> was founded on <b>May 25, 1999</b> by <b>Ramdas Athawale.</b>
+                            <b>Purpose Behind Creating RPI(A)</b> <br>
+                            The primary purpose behind creating RPI(A) was <b>to continue the legacy of Dr. B.R. Ambedkar</b> and <b>advocate for the rights and welfare of the Dalit community and other marginalized sections of society.</b> The party aims to promote social justice, equality, and economic development for these communities. 
+                            RPI(A) focuses on uplifting the oppressed and ensuring their representation in governance and politics.
+                        </p>
+                    </div>
+                    <img src="images/Republican_Parties_of_India.png" alt="Party D Logo" class="party-logo">
+                </div>
+        
+                <div class="card card-b">
+                    <div class="card-text">
+                        <h3>Janata Dal (United)</h3>
+                        <p class="short-description"><b>The Janata Dal (United) (JD...</b></p>
+                        <p class="detailed-content">
+                            <b>The Janata Dal (United) (JD(U))</b> was formed in <b>30 October 2003.</b> <br>
+                            It was created with the <b>purpose of representing the interests of the lower castes and marginalized communities in India.</b> <br>
+                            The party aimed to <b>provide a political platform</b> for these groups and to <b>promote social justice and equality.</b>
+                        </p>
+                    </div>
+                    <img src="images/Janata_Dal_(United)_Flag.svg" alt="Party E Logo" class="party-logo">
+                </div>
+            </div>
+
+            <!-- Profile Sidebar -->
+            <div class="profile-sidebar" id="profileSidebar">
+                <button class="close-bton" onclick="toggleSidebar1()">×</button>
+
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <h4>Election Commission of India</h4>
+                    <div class="profile-image">
+                        <img src="images/user-image.png" id="profilePic" alt="Profile">
+                    </div>
+                    <div class="profile-details">
+                        <label>नाम: <span id="hindiName">________</span></label> <br>
+                        <label>Name: <span id="name">________</span></label> <br>
+                        <label>पिता का नाम: <span id="hindiFatherName">________</span></label> <br>
+                        <label>Father's Name: <span id="fatherName">________</span></label> <br>
+                        <label>Gender / लिंग: <span id="gender">________</span></label> <br>
+                        <label>Date of Birth / Age: <span id="dob">________</span></label>
+                    </div>
+                    <div class="profile-pan">XXXXXXXXXXXXXXX</div>
+                </div>
+                
+                <!-- User Input Form -->
+                <div class="user-details-form">
+                    <h3>Update Your Details</h3>
+                    <label for="inputHindiName">नाम:</label>
+                    <input type="text" id="inputHindiName" placeholder="Enter Hindi Name">
+
+                    <label for="inputName">Name:</label>
+                    <input type="text" id="inputName" placeholder="Enter Name">
+
+                    <label for="inputHindiFatherName">पिता का नाम:</label>
+                    <input type="text" id="inputHindiFatherName" placeholder="Enter Hindi Father's Name">
+
+                    <label for="inputFatherName">Father's Name:</label>
+                    <input type="text" id="inputFatherName" placeholder="Enter Father's Name">
+
+                    <label for="inputGender">Gender:</label>
+                    <select id="inputGender">
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="inputDOB">Date of Birth:</label>
+                    <input type="date" id="inputDOB">
+
+                    <button onclick="updateProfile()" class="update-btn">Update Details</button>
+                </div>
+
+                <!-- Voter ID Upload Section -->
+                <div class="voter-id-upload">
+                    <p>Upload Scanned Copy of your Election ID/Voter ID:</p>
+                    <button id="uploadVoterIdBtn">Upload Voter ID</button>
+                    <input type="file" id="voterIdUpload" accept="image/*" style="display: none;">
+                    <div class="voter-id-preview" id="voterIdPreviewContainer">
+                        <img id="voterIdImage" src="" alt="Voter ID Preview" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- Voting Progress Section -->
+                <div class="voting-status">
+                    <h3>Voting Procedure Status</h3>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <!-- <p>Status <strong>1 of 4</strong></p> -->  
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 25%;"></div>
+                        </div>
+                        <p class="progress-text">Your progress: <span>75% left to complete</span></p>
+                    </div>
+
+                    <!-- Status List -->
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span>Registration Process</span>
+                            <span class="status completed">✔ Completed</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Voter's Details confirmation</span>
+                            <span class="status pending" id="detailsConfirmationStatus">✖ Pending</span>
+                        </div>
+                        <div class="status-item">
+                            <span>ID Verification</span>
+                            <span class="status not-done">✖ Not Done</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Voting Status</span>
+                            <span class="status pending">✖ Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="text-container">
+                <!-- Text moving from left to right -->
+                <div class="marquee-left">
+                    <span>The Election Commission of India</span>
+                </div>
+        
+                <!-- Text moving from right to left -->
+                <div class="marquee-right">
+                    <span>©Copyright | All Rights Reserved</span>
+                </div>
+            </div>
+
+            <!-- Logout Popup -->
+            <div id="logoutPopup" class="popup">
+                <div class="popup-content">
+                    <p>Are you sure you want to Logout your account?</p>
+                    <button class="yes-btn" onclick="logout()">Yes <i class="fas fa-check"></i></button>
+                    <button class="no-btn" onclick="closeLogoutPopup()">No <i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        
+        </div>
+    </div>   
+    
+    <script src="main_script.js"></script>
+</body>
+</html>

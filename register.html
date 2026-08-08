@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Login & Registration</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="index/logo.png" alt="Election Commission Logo" class="logo-image">
+            <p id="logo-text">मतदाता सेवा पोर्टल<br>VOTERS' SERVICE PORTAL</p>
+        </div>
+        <nav class="navigation">
+            <select id="languageSelector">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="mr">मराठी</option>
+                <option value="gu">ગુજરાતી</option>
+                <option value="ta">தமிழ்</option>
+                <option value="bn">বাংলা</option>
+            </select>
+        </nav>
+    </header>
+    <div class="wrapper">
+        <!-- Registration Form -->
+        <div class="form-box register">
+            <h2 data-translate="register">Register</h2>
+            <form action="#" id="registrationForm">
+
+                <div id="inputSection">
+
+                    <!-- Full Name -->
+                    <div class="input-box">
+                        <span class="icon"><ion-icon name="person"></ion-icon></span>
+                        <input type="text" id="fullName" required>
+                        <label>Full Name (as per Voter ID)</label>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="input-box">
+                        <span class="icon"><ion-icon name="calendar"></ion-icon></span>
+                        <input type="date" id="dob" required>
+                        <label for="dob">Date of Birth</label>
+                    </div>
+
+                    <!-- Voter ID Number -->
+                    <div class="input-box">
+                        <span class="icon"><ion-icon name="card"></ion-icon></span>
+                        <input type="text" id="voterId" pattern="^[A-Z]{3}[0-9]{7}$" title="Format: ABC1234567" required>
+                        <label>Voter ID </label>
+                    </div>
+
+                    <!-- Aadhaar Card Number -->
+                    <div class="input-box">
+                        <span class="icon"><ion-icon name="key"></ion-icon></span>
+                        <input type="text" id="aadhaarNumber" pattern="^[0-9]{12}$" title="Enter 12-digit Aadhaar number" required>
+                        <label>Aadhaar Card Number</label>
+                    </div>
+
+                    <!-- Email Address Input -->
+                    <div class="input-box">
+                        <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                        <input type="email" id="emailAddress" title="Enter a valid email address" required>
+                        <label data-translate="emailAddress">Enter Email Address</label>
+                    </div>
+
+                    <!-- Phone Number Input -->
+                    <div class="input-box phone-input">
+                        <span class="icon"><ion-icon name="call"></ion-icon></span>
+                        <input type="tel" id="phoneNumber" pattern="^[6-9][0-9]{9}$" title="Enter a valid 10-digit phone number" maxlength="10" required>
+                        <label data-translate="phoneNumber">Enter Phone Number</label>
+                    </div>
+
+                    <!-- Generate OTP Button -->
+                    <button type="button" id="generateOtpBtn" class="otp-btn">Generate OTP</button>
+
+                    <!-- Login Option -->
+                <div class="login-register">
+                    <p>Already have an account? 
+                        <a href="login.html" class="login-link">Login</a>
+                    </p>
+                </div>
+
+                    <!-- OTP Section (Initially Hidden) -->
+                    <div id="otpSection" style="display: none;">
+                        <h6>Enter OTP</h6>
+                        <div class="input-box otp-section">
+                            <span class="icon"><ion-icon name="lock-open"></ion-icon></span>
+                            <div class="otp-container">
+                                <input type="text" class="otp-box" maxlength="1">
+                                <input type="text" class="otp-box" maxlength="1">
+                                <input type="text" class="otp-box" maxlength="1">
+                                <input type="text" class="otp-box" maxlength="1">
+                                <input type="text" class="otp-box" maxlength="1">
+                                <input type="text" class="otp-box" maxlength="1">
+                            </div>
+                            <label data-translate="otp">Enter OTP</label>
+                        </div>
+
+                        <!-- OTP Timer & Resend Option -->
+                        <div class="otp-timer">
+                            <p id="timerText">Resend OTP in <span id="timer">2:00</span></p>
+                            <button type="button" id="resendOtpBtn" class="otp-btn" disabled>Resend OTP</button>
+                        </div>  
+
+                        <!-- Incorrect OTP Message -->
+                        <p id="otpError" style="color: red; display: none;">Incorrect OTP entered.</p>
+                    </div>
+
+                    <!-- Additional Details Section (Initially Hidden) -->
+                    <div id="additionalDetailsSection" style="display: none;">
+                        <h5>Password</h5>
+                        <!-- Create Password -->
+                        <div class="input-box">
+                            <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                            <input type="password" id="password" oninput="checkPasswordStrength()" required>
+                            <label>Create Password</label>
+                            <div id="passwordStrength"></div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="input-box">
+                            <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                            <input type="password" id="confirmPassword" oninput="validatePasswordMatch()" required>
+                            <label>Confirm Password</label>
+                            <p id="passwordMatchMessage" style="color: red; display: none;">Passwords do not match.</p>
+                        </div>
+                        <!-- Submit Button -->
+                        <a href="login.html"class="btn" id="registerBtn" data-translate="register" >Register</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <script src="register.js"></script>
+</body>
+</html>
+
+

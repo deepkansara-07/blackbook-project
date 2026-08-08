@@ -1,0 +1,903 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #eaeaea;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.logo-duplicate{
+    display: none;
+}
+
+.sidebar {
+    background: linear-gradient(135deg, rgba(230, 255, 235), rgba(150, 224, 140, 0.7), rgba(95, 185, 100, 0.85));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    width: 248px;
+    height: 100vh;
+    margin-top: 5px;
+    margin-left: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    transition: width 0.3s ease;
+    transform: translateX(0);
+    z-index: 1001;
+}
+
+.menu .ec-logo {
+    height: 44px;
+    width: auto;
+    margin-left: 35px;
+    margin-top: -75px;
+}
+
+/* Sidebar Toggle Button */
+.sidebar .sidebar-toggle {
+    background: none;
+    border: none;
+    color: rgb(0, 0, 0);
+    width: 40px; /* Button width */
+    height: 40px; /* Button height */
+    border-radius: 50%; /* Circular shape */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 12px;
+    margin-top: 25px;
+    transition: background 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+}
+
+.sidebar .sidebar-toggle:hover{
+    
+    background: rgba(128, 128, 128, 0.596); /* Grey hover effect */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Same shadow to prevent "movement" */
+}
+
+.sidebar.collapsed {
+    width: 60px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    color: #000000;
+    text-decoration: none;
+    font-size: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.3s ease;
+}
+
+/* Active Link Style */
+.sidebar a.active {
+    background: rgba(255, 255, 255, 0.5); /* Highlighted effect */
+    color: #1b1b1b; /* Darker text for contrast */
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+  }
+
+/* Hover Effect for Links */
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    color: #1b1b1b;
+  }
+
+.sidebar a span {
+    margin-left: 15px;
+    display: inline-block;
+    overflow: hidden;
+    transition: opacity 0.3s;
+}
+
+.sidebar.collapsed a span {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+.sidebar hr.separator {
+    border: none;
+    border-top: 1px solid #3A506B;
+    margin: 0 15px;
+    margin-top: -15px;
+}
+
+.sidebar .menu {
+    flex-grow: 1;
+}
+
+.sidebar .bottom-options {
+    border-top: 1px solid #3A506B;
+    margin-bottom: 10px;
+}
+
+.content {
+    margin-left: 250px;
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.collapsed + .content {
+    margin-left: 80px;
+}
+
+/* Popup Styling */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.yes-btn, .no-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.yes-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.no-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+    .logo-duplicate{
+        height: 35px;
+        width: 40%;
+        margin-left: 56px;
+        margin-top: 15px;
+        display: block;
+    }
+
+    .sidebar {
+        width: 40px;
+        height: 40px;
+        margin-left: 12px;
+        margin-top: 15px;
+        overflow: hidden;
+        background: transparent;
+    }
+
+    .sidebar.expanded {
+        width: 200px;
+        height: 100%;
+        margin-top: 5px;
+        margin-left: 4px;
+        background: linear-gradient(135deg, rgba(230, 255, 235), rgba(150, 224, 140, 0.7), rgba(95, 185, 100, 0.85));
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar .sidebar-toggle {
+        background: none;
+        border: none;
+        color: rgb(0, 0, 0);
+        width: 40px; /* Button width */
+        height: 40px; /* Button height */
+        border-radius: 50%; /* Circular shape */
+        border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+        font-size: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 0px;
+        margin-top: 0px;
+        transition: background 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+    }
+
+    .sidebar.expanded .sidebar-toggle {
+        background: none;
+        border: none;
+        color: rgb(0, 0, 0);
+        width: 40px; /* Button width */
+        height: 40px; /* Button height */
+        border-radius: 50%; /* Circular shape */
+        border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+        font-size: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 12px;
+        margin-top: 20px;
+        transition: background 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+    }
+
+    .menu .ec-logo {
+        height: 36px;
+        width: 92%;
+        margin-left: 30px;
+        margin-top: -75px;
+    }
+
+    .sidebar hr.separator {
+        display: none;
+        margin-top: -20px;
+    }
+
+    .sidebar.expanded hr {
+        display: block;
+        margin-top: -20px;
+    }
+
+    .content {
+        margin-left: 0;
+    }
+
+    .sidebar.expanded + .content {
+        margin-left: 200px;
+    }
+}
+
+/* -------------------------------------------------------------------------------------- */
+
+
+/* Header Section */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; /* Stretches the header across the entire screen */
+    height: 65px;
+    background-color: #eaeaea;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    padding: 0 15px;
+    z-index: -1;
+}
+
+/* Divider Between Logo and Sidebar Button */
+.header .header-divider {
+    width: 1px;
+    height: 40%;
+    background-color: #ffffff50; /* Semi-transparent white divider */
+    margin: 0 10px;
+}
+
+.header .profile {
+    display: flex;
+    align-items: center;
+}
+
+.profile-logo {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    border: 1.5px solid white;
+    margin-right: 10px;
+    margin-top: 8px;
+}
+
+.profile span {
+    font-size: 16px;
+    color: rgb(0, 0, 0);
+    margin-right: 45px;
+    margin-top: 8px;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+    .profile-logo{
+        width: 35px;
+        height: 35px;
+        margin-top: 0px;
+        margin-right: 25px;
+    }
+    .profile span {
+        display: none;
+    }
+}
+
+/*----------------------------------------------------------------------*/
+/* Profile Sidebar */
+/* Open Sidebar Button */
+.open-sidebar {
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Sidebar Styling */
+.profile-sidebar {
+    position: fixed;
+    top: 10px;
+    left: -450px; /* Initially hidden */
+    width: 400px;
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(220, 220, 220, 0.85));
+    transition: left 0.4s ease;
+    z-index: 1000;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+/* Close Button */
+.close-bton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: red;
+    color: white;
+    border: none;
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Profile Card Styling */
+.profile-card {
+    background: #f1f8e9;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.profile-card h4{
+    font-size: 18px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.profile-image img{
+    position: relative;
+    width: 100px;
+    height: 120px;
+    margin-top: -10px;
+    margin-left: 5px;
+    border-radius: 5px;
+    border: 1px solid #101010;
+}
+
+/* Profile Details */
+.profile-details {
+    text-align: left;
+    margin-top: -120px;
+    margin-left: 130px;
+    font-size: 14px;
+}
+
+.profile-pan {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* User Details Form */
+.user-details-form {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.user-details-form h3 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.user-details-form label {
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.user-details-form input,
+.user-details-form select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.update-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.update-btn:hover {
+    background: #388e3c;
+}
+
+
+/* Voter ID Upload Section */
+.voter-id-upload {
+    background: #fff;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.voter-id-upload p {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Upload Button */
+#uploadVoterIdBtn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+#uploadVoterIdBtn:hover {
+    background: #0056b3;
+}
+
+/* Voter ID Preview */
+.voter-id-preview {
+    margin-top: 10px;
+}
+
+.voter-id-preview img {
+    width: 100px;
+    height: 60px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    object-fit: cover;
+}
+
+
+/* Voting Progress Section */
+.voting-status {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.voting-status h3 {
+    text-align: center;
+}
+
+/* Progress Bar */
+.progress-container {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 8px;
+    background: #fbc02d;
+    transition: width 0.3s ease-in-out;
+}
+
+/* Status List */
+.status-list {
+    margin-top: 10px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.status {
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.completed {
+    background: #4caf50;
+    color: white;
+}
+
+.pending {
+    background: #ff3d00;
+    color: white;
+}
+
+.not-done {
+    background: #8e8e8e;
+    color: white;
+}
+
+/* Profile Sidebar - Mobile Responsive */
+/* Default Sidebar Position (Hidden) */
+.profile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Fully off-screen initially */
+    width: 350px; /* Adjust width for mobile */
+    max-width: 90%; /* Prevent overflow */
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(220, 220, 220, 0.9));
+    transition: left 0.4s ease-in-out;
+    z-index: 1000;
+    padding: 15px;
+    border-radius: 0; /* Remove rounded corners for better fit */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+/* Sidebar Active State */
+.profile-sidebar.active {
+    left: 0; /* Slide in when opened */
+}
+
+/* Close Button */
+.close-bton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: red;
+    color: white;
+    border: none;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Profile Card - Smaller Layout */
+.profile-card {
+    background: #f1f8e9;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Profile Image Adjustments */
+.profile-image img {
+    width: 70px;
+    height: 90px;
+    margin-top: -10px;
+    margin-left: -220px;
+    border-radius: 8px;
+    border: 1px solid #101010;
+}
+
+/* Profile Details */
+.profile-details {
+    text-align: left;
+    font-size: 13px;
+    margin-top: -95px;
+    margin-left: 100px;
+}
+
+/* Form Adjustments */
+.user-details-form {
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Buttons & Inputs */
+.user-details-form input,
+.user-details-form select {
+    font-size: 14px;
+    padding: 8px;
+    width: 100%;
+}
+
+.update-btn {
+    font-size: 14px;
+    padding: 10px;
+}
+
+/* Upload Button */
+#uploadVoterIdBtn {
+    font-size: 14px;
+    padding: 8px;
+    width: 100%;
+}
+
+/* Adjustments for Small Screens */
+@media screen and (max-width: 480px) {
+    .profile-sidebar {
+        width: 100%; /* Full width for very small screens */
+    }
+
+    .profile-card {
+        padding: 8px;
+    }
+
+    .profile-details {
+        font-size: 12px;
+    }
+
+    .user-details-form input,
+    .user-details-form select {
+        font-size: 13px;
+    }
+
+    .update-btn {
+        font-size: 13px;
+        padding: 8px;
+    }
+}
+
+/* ---------------Voting_Portal Page Stytling----------------- */
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+}
+
+/* Ensure full-page scrolling */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    font-size: 24px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #007bff;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto; 
+}
+
+/* Table layout */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Fix table headers */
+thead th {
+    background-color: #007bff;
+    color: white;
+    z-index: 10;
+}
+
+/* Table cells */
+th, td {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+}
+
+.party-flag{
+    width: 40px;
+    height: 40px;
+}
+
+.party_symbol{
+    width: 40px;
+    height: 40px;
+}
+
+/* EVM Button */
+.evm-button {
+    width: 35px;
+    height: 25px;
+    border-radius: 15px;
+    background-color: red;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.evm-button.selected {
+    background-color: green;
+}
+
+/* Submit Button */
+.submit-btn {
+    margin-top: 20px;
+    padding: 12px 20px;
+    font-size: 16px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #218838;
+}
+
+/* Popup Styling */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.yes-btn, .no-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.yes-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.no-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* --------- Mobile Responsiveness --------- */
+@media (max-width: 768px) {
+    .container {
+        width: 98%;
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .party-flag, .party_symbol {
+        width: 30px;
+        height: 30px;
+    }
+
+    .evm-button {
+        width: 30px;
+        height: 20px;
+        border-radius: 10px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    h2 {
+        font-size: 18px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .party-flag, .party_symbol {
+        width: 25px;
+        height: 25px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .popup-content {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .yes-btn, .no-btn {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+}
+
+/* ------------------------------------- Announcements Page Code ---------------------------------------------------- */
